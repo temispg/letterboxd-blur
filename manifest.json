@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "letterboxd blur",
+  "version": "1.0",
+  "description": "Blur rating on letterboxd",
+  "permissions": ["storage"],
+   "content_scripts": [
+    {
+      "js": ["scripts/content.js"],
+      "matches": [
+        "https://letterboxd.com/film/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_popup": "blur.html"
+}
+}
