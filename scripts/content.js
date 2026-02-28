@@ -1,6 +1,24 @@
 (() => {
 let blurEnabled = true;
 
+chrome.storage.sync.get("blurEnabled", (data) => {
+  blurEnabled = data.blurEnabled !== false;
+  if (!blurEnabled) removeBlurOverlay();
+  else render_blur();
+});
+
+chrome.storage.onChanged.addListener((changes) => {
+  if (changes.blurEnabled) {
+    blurEnabled = changes.blurEnabled.newValue;
+    if (!blurEnabled) {
+      removeBlurOverlay();
+    } else {
+      is_clicked = false;
+      render_blur();
+    }
+  }
+});
+
 function removeBlurOverlay() {
   const existing = document.querySelector("#BlurredRating");
   if (existing) existing.remove();
@@ -104,7 +122,7 @@ function init() {
     if (!targetNode) return; 
 
     const observer = new MutationObserver(render_blur);
-    observer.observe(targetNode, { childList: true });
+    observer.observe(targetNode, { childList: true, subtree: true, attributes: true });
   }
 
   if (document.readyState === "loading") {
